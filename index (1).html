@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity Core | Servicio Técnico Especializado y Hardware</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #111827;
+            --bg-card-hover: #1e293b;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #38bdf8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR MODERNA (GLASSMORPHISM) */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(9, 13, 22, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.25);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.2), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.15), transparent 45%);
+            padding: 90px 5% 70px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 35px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid #334155;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* CONTENEDOR GENERAL */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* SERVICIOS PRINCIPALES (GRID 2 COLUMNAS) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-img-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+            background-color: #1e293b;
+        }
+
+        .service-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .service-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(9, 13, 22, 0.85);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            z-index: 2;
+        }
+
+        .service-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .service-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .service-features {
+            list-style: none;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .service-features li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* GALERÍA DE TRABAJOS REALES */
+        .gallery-section {
+            background-color: #0d1320;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 220px;
+            border: 1px solid var(--border);
+            background-color: #1e293b;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(9, 13, 22, 0.95) 10%, transparent 70%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 18px;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .gallery-overlay span {
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* CATÁLOGO INTERACTIVO */
+        .catalog-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-dark);
+            color: var(--text-muted);
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .card-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .card-category {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            width: fit-content;
+            font-weight: 700;
+        }
+
+        .card-item h4 {
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .price {
+            color: var(--success);
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .btn-quote {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-quote:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* SECCIÓN DE CONTACTO */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .info-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.82rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #05080f;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <a href="#inicio" class="logo">GRAVITY <span>CORE</span></a>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#trabajos">Trabajos Reales</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#contacto">Cotizar</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="inicio">
+        <span class="badge">Soporte Técnico Especializado • Pereira & Dosquebradas</span>
+        <h1>Potenciamos y Reparamos tu Hardware al Máximo Nivel</h1>
+        <p>Diagnóstico preciso, microsoldadura, mantenimiento térmico profundo y repuestos originales para consolas, mandos y computadores.</p>
+        <div class="hero-buttons">
+            <a href="#contacto" class="btn btn-primary">Solicitar Cotización</a>
+            <a href="#catalogo" class="btn btn-outline">Explorar Catálogo</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section class="container" id="servicios">
+        <div class="section-header">
+            <h2>Nuestros Servicios Especializados</h2>
+            <p>Soluciones técnicas con garantía real y procedimientos profesionales.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Servicio 1: Reparaciones -->
+            <article class="service-card">
+                <div class="service-img-wrapper">
+                    <span class="service-tag">Hardware & Placas</span>
+                    <img src="portfolio-1.jpg" alt="Reparación interna de consola PlayStation">
+                </div>
+                <div class="service-body">
+                    <div>
+                        <h3>Reparación de Consolas y Electrónica</h3>
+                        <p>Solucionamos fallas de encendido, puertos HDMI dañados, lectores ópticos, drift en mandos y problemas de placa base con herramientas de precisión.</p>
+                    </div>
+                    <ul class="service-features">
+                        <li>Diagnóstico técnico detallado</li>
+                        <li>Reemplazo de flex, conectores y joysticks</li>
+                        <li>Garantía escrita en cada reparación</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Servicio 2: Mantenimiento -->
+            <article class="service-card">
+                <div class="service-img-wrapper">
+                    <span class="service-tag">Prevención & Térmica</span>
+                    <img src="portfolio-4.jpg" alt="Limpieza interna y mantenimiento preventivo de consola">
+                </div>
+                <div class="service-body">
+                    <div>
+                        <h3>Mantenimiento Preventivo Profundo</h3>
+                        <p>Eliminamos el sobrecalentamiento y el ruido excesivo de ventiladores mediante limpieza interna completa y aplicación de pasta térmica de alto rendimiento.</p>
+                    </div>
+                    <ul class="service-features">
+                        <li>Limpieza de disipadores y turbinas</li>
+                        <li>Cambio de pasta térmica y thermal pads</li>
+                        <li>Optimización de flujo de aire y temperatura</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA DE TRABAJOS REALES -->
+    <section class="gallery-section" id="trabajos">
+        <div class="container">
+            <div class="section-header">
+                <h2>En Nuestro Banco de Trabajo</h2>
+                <p>Evidencia real de nuestros procesos técnicos con consolas, placas y controles.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="portfolio-1.jpg" alt="Desensamble y revisión de unidad óptica PS4">
+                    <div class="gallery-overlay">
+                        <h4>Desensamble de Consolas</h4>
+                        <span>Revisión de flex y unidad lectora</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="portfolio-2.jpg" alt="Mantenimiento de placa base y procesador APU">
+                    <div class="gallery-overlay">
+                        <h4>Servicio a Placa Base</h4>
+                        <span>Limpieza química y cambio térmico APU</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="portfolio-4.jpg" alt="Limpieza con aire comprimido en disipador">
+                    <div class="gallery-overlay">
+                        <h4>Descontaminación Interna</h4>
+                        <span>Limpieza profunda de disipador y turbina</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="portfolio-8.jpg" alt="Reparación electrónica de placa de mando">
+                    <div class="gallery-overlay">
+                        <h4>Reparación de Mandos</h4>
+                        <span>Calibración y cambio de potenciómetros</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CATÁLOGO DINÁMICO -->
+    <section class="container" id="catalogo">
+        <div class="section-header">
+            <h2>Catálogo de Servicios y Repuestos</h2>
+            <p>Filtra por categoría o busca directamente lo que necesita tu equipo.</p>
+        </div>
+
+        <!-- Barra de búsqueda y filtros -->
+        <div class="catalog-controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Buscar servicio o producto (ej. PS4, Pasta, SSD)...">
+            </div>
+            <div class="filter-buttons" id="filter-container">
+                <button type="button" class="filter-btn active" data-category="Todos">Todos</button>
+                <button type="button" class="filter-btn" data-category="Servicio">Servicios</button>
+                <button type="button" class="filter-btn" data-category="Mantenimiento">Mantenimiento</button>
+                <button type="button" class="filter-btn" data-category="Repuesto">Repuestos</button>
+                <button type="button" class="filter-btn" data-category="Accesorio">Accesorios</button>
+            </div>
+        </div>
+
+        <!-- Contenedor dinámico JS -->
+        <div class="catalog-grid" id="catalog-container"></div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO / COTIZACIÓN -->
+    <section class="container" id="contacto">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Solicita tu Cotización</h3>
+                <p>¿Tu consola se apaga sola, suena como turbina o tu mando tiene drift? Cuéntanos qué equipo tienes y te responderemos con el presupuesto exacto.</p>
+                
+                <ul class="info-list">
+                    <li>
+                        <div class="info-icon">⚡</div>
+                        <span>Diagnóstico rápido y transparente</span>
+                    </li>
+                    <li>
+                        <div class="info-icon">🛡️</div>
+                        <span>Insumos de calidad profesional</span>
+                    </li>
+                    <li>
+                        <div class="info-icon">📍</div>
+                        <span>Atención en Pereira y Dosquebradas</span>
+                    </li>
+                </ul>
+            </div>
+
+            <form id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez">
+                    <div class="error-message" id="error-nombre">Por favor ingresa tu nombre completo.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com">
+                    <div class="error-message" id="error-email">Ingresa un correo electrónico válido.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Equipo y Servicio Requerido</label>
+                    <textarea id="mensaje" rows="4" placeholder="Ej. Necesito mantenimiento y cambio de pasta térmica para una PS4 Slim..."></textarea>
+                    <div class="error-message" id="error-mensaje">Por favor describe el servicio que necesitas.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Solicitud de Cotización</button>
+                <div class="success-message" id="success-msg">¡Solicitud enviada con éxito! Nos pondremos en contacto contigo muy pronto.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <strong>Gravity Core</strong> — Servicio Técnico y Tecnología. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // 1. ARRAY DE OBJETOS DEL CATÁLOGO
+        const productos = [
+            {
+                nombre: "Mantenimiento PS4 / PS5",
+                categoria: "Servicio",
+                descripcion: "Limpieza interna completa, desarme de turbina y cambio de pasta térmica.",
+                precio: "$80.000 COP"
+            },
+            {
+                nombre: "Cambio Pasta Térmica",
+                categoria: "Mantenimiento",
+                descripcion: "Aplicación de compuesto térmico de alta conductividad para consolas o PC.",
+                precio: "$45.000 COP"
+            },
+            {
+                nombre: "Reparación Drift de Mando",
+                categoria: "Servicio",
+                descripcion: "Reemplazo de módulo analógico / potenciómetro y calibración de joysticks.",
+                precio: "$50.000 COP"
+            },
+            {
+                nombre: "SSD 500GB Kingston",
+                categoria: "Repuesto",
+                descripcion: "Unidad de estado sólido de alta velocidad para mejorar tiempos de carga.",
+                precio: "$190.000 COP"
+            },
+            {
+                nombre: "Mando Inalámbrico PC/Xbox",
+                categoria: "Accesorio",
+                descripcion: "Control ergonómico de baja latencia compatible con PC y consolas Xbox.",
+                precio: "$150.000 COP"
+            },
+            {
+                nombre: "Limpieza Química Placa Base",
+                categoria: "Mantenimiento",
+                descripcion: "Descontaminación con alcohol isopropílico y revisión de componentes SMD.",
+                precio: "$60.000 COP"
+            }
+        ];
+
+        const container = document.getElementById('catalog-container');
+        const searchInput = document.getElementById('search-input');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        let categoriaActual = "Todos";
+
+        // Función para renderizar tarjetas dinámicamente
+        function renderCatalogo() {
+            const textoBusqueda = searchInput.value.toLowerCase().trim();
+            container.innerHTML = "";
+
+            const filtrados = productos.filter(prod => {
+                const coincideCategoria = categoriaActual === "Todos" || prod.categoria === categoriaActual;
+                const coincideTexto = prod.nombre.toLowerCase().includes(textoBusqueda) ||
+                                      prod.descripcion.toLowerCase().includes(textoBusqueda);
+                return coincideCategoria && coincideTexto;
+            });
+
+            if (filtrados.length === 0) {
+                container.innerHTML = `<p style="color:#94a3b8; grid-column: 1/-1; text-align:center; padding: 20px;">No se encontraron servicios o productos con ese criterio.</p>`;
+                return;
+            }
+
+            filtrados.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'card-item';
+                card.innerHTML = `
+                    <div>
+                        <span class="card-category">${producto.categoria}</span>
+                        <h4>${producto.nombre}</h4>
+                        <p class="card-desc">${producto.descripcion}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">${producto.precio}</span>
+                        <button type="button" class="btn-quote" onclick="seleccionarServicio('${producto.nombre}', '${producto.precio}')">Cotizar</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Evento de búsqueda en tiempo real
+        searchInput.addEventListener('input', renderCatalogo);
+
+        // Eventos de botones de filtro
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                categoriaActual = btn.getAttribute('data-category');
+                renderCatalogo();
+            });
+        });
+
+        // Función para autollenar el formulario al hacer clic en "Cotizar"
+        function seleccionarServicio(nombreServicio, precio) {
+            const mensajeInput = document.getElementById('mensaje');
+            mensajeInput.value = `Hola, me interesa cotizar el siguiente servicio/producto: ${nombreServicio} (${precio}).`;
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            mensajeInput.focus();
+        }
+
+        // Render inicial
+        renderCatalogo();
+
+        // 2. VALIDACIÓN DE FORMULARIO CON JS
+        const form = document.getElementById('contact-form');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            let isValid = true;
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            const errorNombre = document.getElementById('error-nombre');
+            const errorEmail = document.getElementById('error-email');
+            const errorMensaje = document.getElementById('error-mensaje');
+            const successMsg = document.getElementById('success-msg');
+
+            if (nombre === "") {
+                errorNombre.style.display = "block";
+                isValid = false;
+            } else {
+                errorNombre.style.display = "none";
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === "" || !emailRegex.test(email)) {
+                errorEmail.style.display = "block";
+                isValid = false;
+            } else {
+                errorEmail.style.display = "none";
+            }
+
+            if (mensaje === "") {
+                errorMensaje.style.display = "block";
+                isValid = false;
+            } else {
+                errorMensaje.style.display = "none";
+            }
+
+            if (isValid) {
+                successMsg.style.display = "block";
+                form.reset();
+                setTimeout(() => {
+                    successMsg.style.display = "none";
+                }, 4500);
+            }
+        });
+    </script>
+
+</body>
+</html>
